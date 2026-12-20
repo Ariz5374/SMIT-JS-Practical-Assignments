@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Back to portal</h1>
+    <a href="index.html">Main assignment page</a>
+    <script>
+        let marks = +prompt("Enter your marks")
+        let stream = prompt("Select your stream\n 1.Science\n 2.Arts")
+        let streamLow = stream.toLowerCase()
+        if (marks >= 90) {
+            alert("You have A+ grade")
+        } else {
+            if (marks >= 75 && marks <= 89 && (streamLow == "science" || streamLow == "1")) {
+
+                alert("You have got A")
+            } else {
+                if (streamLow == "arts" || streamLow == "2") {
+                    alert("You have got B")
+
+                } else {
+                    if (marks >= 50 && marks <= 74) {
+                        alert("You have got C")
+                    } else {
+                        if (marks < 50) {
+                            alert("You have failed")
+                        }
+                    }
+
+                }
+            }
+        }
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
