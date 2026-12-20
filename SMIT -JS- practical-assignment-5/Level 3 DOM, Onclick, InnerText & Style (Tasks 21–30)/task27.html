@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="../index.html">Back to main page</a></h1>
+    <h2 id="Counter">0</h2>
+    <button onclick="Increase()">Increase</button>
+    <button onclick="Decrease()">Decrease</button>
+    <button onclick="Reset()">Reset</button>
+
+
+</body>
+<script>
+    // Task 27 – Counter Application
+    let count = 0
+    let counter = document.getElementById("Counter")
+
+    function Increase() {
+        count++
+        counter.innerText = count
+    }
+    function Decrease() {
+        if (count > 0) {
+            count--
+            counter.innerText = count
+        }
+    }
+    function Reset() {
+        count = 0
+        counter.innerText = count
+    }
+
+
+
+</script>
+
+</html>

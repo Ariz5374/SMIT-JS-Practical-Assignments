@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="../index.html">Back to main page</a></h1>
+<p id="text">This is original Text</p>
+<button onclick="Hello()">Hello</button>
+<button onclick="Welcome()">Welcome</button>
+<button onclick="GoodMorning()">Good morning</button>
+</body>
+<script>
+// Task 23 – Text Changer
+let para = document.getElementById("text")
+
+function Hello(){
+    para.innerText="Helloo"
+}
+function Welcome(){
+    para.innerText="Welcomee"
+}
+function GoodMorning(){
+    para.innerText = "Good Morning"
+}
+
+
+
+</script>
+</html>

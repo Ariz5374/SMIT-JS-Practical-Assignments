@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="../index.html">Back to main page</a></h1>
+    <script>
+
+        // Task 14 – Grade Calculator
+
+        let userPercent = +prompt("Enter your percentage")
+        if (userPercent > 100 || userPercent < 0) {
+            alert("Invalid Percentage");
+        }
+        else if (userPercent >= 90) {
+            alert("A+");
+        }
+        else if (userPercent >= 80) {
+            alert("A");
+        }
+        else if (userPercent >= 70) {
+            alert("B");
+        }
+        else if (userPercent >= 60) {
+            alert("C");
+        }
+        else if (userPercent >= 50) {
+            alert("D");
+        }
+        else {
+            alert("Fail");
+        }
+    </script>
+</body>
+
+</html>

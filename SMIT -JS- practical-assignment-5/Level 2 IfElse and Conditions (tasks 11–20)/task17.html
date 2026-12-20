@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="../index.html">Back to main page</a></h1>
+
+</body>
+<script>
+
+    // Task 17 – Discount Calculator
+
+    let shoppingInput = +prompt("Enter your total amount")
+    if (shoppingInput >= 5000) {
+        let discountBig = Math.round(shoppingInput * 0.8)
+        alert(`20% discount applied!`)
+        alert(`New Total: ${discountBig}`)
+    } else if (shoppingInput >= 3000) {
+        let discountSmall = Math.round(shoppingInput * 0.9)
+        alert("10% discount applied!")
+        alert(`New Total: ${discountSmall}`)
+    } else {
+        alert(`No discount appplied\nTotal: ${shoppingInput}`)
+    }
+</script>
+
+</html>

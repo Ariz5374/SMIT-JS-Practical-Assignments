@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="../index.html">Back to main page</a></h1>
+    <input type="text" placeholder="Enter your Name" id="userInput">
+    <button onclick="displayName()">Enter</button>
+    <h2 id="heading"></h2>
+</body>
+<script>
+//    Task 22 – Name Display App
+    let userInput = document.getElementById("userInput")
+    let heading = document.getElementById("heading")
+    function displayName() {
+        heading.innerText = "Welcome " + userInput.value
+    }
+
+
+
+</script>
+
+</html>

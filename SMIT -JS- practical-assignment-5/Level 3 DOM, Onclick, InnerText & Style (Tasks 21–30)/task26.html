@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="../index.html">Back to main page</a></h1>
+<input type="text" placeholder="Enter your Password" id="pass">
+<button onclick="Show()">Show</button>
+<button onclick="Hide()">Hide</button>
+
+</body>
+<script>
+// Task 26 – Show & Hide Password
+let pass = document.getElementById("pass")
+function Show(){
+    pass.type = "text"
+}
+function Hide(){
+    pass.type = "password"
+}
+
+
+
+
+
+
+
+
+
+
+</script>
+</html>

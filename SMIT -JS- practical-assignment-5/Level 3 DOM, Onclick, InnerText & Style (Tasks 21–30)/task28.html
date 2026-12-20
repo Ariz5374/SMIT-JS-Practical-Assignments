@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="../style.css"> -->
+</head>
+
+<body>
+    <h1><a href="../index.html">Back to main page</a></h1>
+
+<h2>This is Dark Mode</h2>
+<p >this is Example Para</p>
+<button onclick="ToggleMode()">Change Mode</button>
+</body>
+<script>
+    // Task 28 – Dark & Light Mode
+ let darkMode = false
+function ToggleMode(){
+if(darkMode==false){
+    document.body.style.backgroundColor="black"
+    document.body.style.color="white"
+
+    darkMode=true
+}else{
+     document.body.style.backgroundColor="white"
+    document.body.style.color="black"
+}
+}
+
+
+</script>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="../index.html">Back to main page</a></h1>
+<p id="text">I love learning JavaScript DOM</p>
+<button onclick="Increase()">Increase</button>
+<button onclick="Decrease()">Decrease</button>
+
+</body>
+<script>
+    // Task 25 – Font Size Controller
+let text = document.getElementById("text")
+let size = 16
+function Increase(){
+    size = size +2
+    text.style.fontSize = size +"px"
+}
+function Decrease(){
+    size = size -2
+    text.style.fontSize = size +"px"
+}
+
+
+
+</script>
+</html>
