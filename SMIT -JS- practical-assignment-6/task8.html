@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="index.html">Back to main page</a></h1>
+    <script>
+        // 8. Student Marks & Grade Calculator
+
+        let englishMarks = 75
+        let mathMarks = 80
+        let computerMarks = 90
+        let scienceMarks = 65
+        let urduMarks = 70
+        let total = 500
+        let ObtMarks = englishMarks + mathMarks + computerMarks + scienceMarks + urduMarks
+        let percentage = Math.round(ObtMarks / total * 100)
+
+        document.write(`Total Marks: ${total}<br><br>`)
+        document.write(`Obt Marks: ${ObtMarks}<br><br>`)
+        document.write(`Percentage: ${percentage}%<br><br>`)
+        if (percentage >= 80) {
+            document.write(`Grade: A`)
+        }
+        else if (percentage >= 70) {
+            document.write(`Grade: B`)
+        }
+        else if (percentage >= 60) {
+            document.write(`Grade: C`)
+        } else {
+            document.write(`Grade: Needs Improvement.`)
+        }
+
+
+
+
+
+    </script>
+</body>
+
+</html>

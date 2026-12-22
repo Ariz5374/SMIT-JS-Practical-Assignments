@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="index.html">Back to main page</a></h1>
+    <script>
+        // 10. Number Guessing Challenge
+
+        let secretNumber = 7;
+        let playerGuess = 5;
+
+        let difference = Math.abs(secretNumber - playerGuess);
+
+        if (playerGuess == secretNumber) {
+            document.write("You Won!");
+        }
+        else if (playerGuess < secretNumber) {
+            document.write("Try a Bigger Number");
+        }
+        else {
+            document.write("Try a Smaller Number");
+        }
+
+        document.write(`<br>Difference: ${difference}`);
+    </script>
+</body>
+
+</html>

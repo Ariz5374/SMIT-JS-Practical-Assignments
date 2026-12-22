@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="index.html">Back to main page</a></h1>
+    <script>
+        // 9. ATM Cash Withdrawal
+
+        let accountBalance = 10000;
+        let Withdrawal = 3500;
+
+        let Remaining = Math.abs(accountBalance - Withdrawal);
+
+        document.write(`Account Balance: Rs ${accountBalance}<br><br>`);
+        document.write(`Withdrawal amount: Rs ${Withdrawal}<br><br>`);
+
+        if (accountBalance >= Withdrawal) {
+            document.write(`Remaining Balance: Rs ${Remaining}<br>`);
+        } else {
+            document.write("Not enough balance");
+        }
+
+
+
+
+
+    </script>
+</body>
+
+</html>
