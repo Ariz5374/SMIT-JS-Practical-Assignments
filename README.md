@@ -15,6 +15,7 @@ SMIT-JS-Practical-Assignments/
 ├── SMIT_-JS-_practical-assignment-4/
 ├── SMIT_-JS-_practical-assignment-5/
 ├── SMIT_-JS-_practical-assignment-6/
+├── SMIT_-JS-_practical-assignment-7/
 │
 ├── index.html
 └── style.css
