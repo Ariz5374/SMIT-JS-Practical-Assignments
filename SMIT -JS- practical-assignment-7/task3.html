@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+
+  <body>
+    <h1><a href="index.html">Back to main page</a></h1>
+    <h2> Birthday Countdown</h2>
+    <input type="date" id="birthday" />
+    <button id="startBtn" onclick="start()">Start countdown</button>
+    <h2 id="countdown"></h2>
+    <h2 id="message"></h2>
+
+    <script>
+      function start() {
+        let birthdayInput = document.getElementById("birthday");
+        let startBtn = document.getElementById("startBtn");
+        let countdownDisplay = document.getElementById("countdown");
+        let messageDisplay = document.getElementById("message");
+        let birthday = new Date(birthdayInput.value);
+        let today = new Date();
+        let birthMonth = birthday.getMonth();
+        let birthDay = birthday.getDate();
+        let nextBirthDay = new Date(today.getFullYear(), birthMonth, birthDay);
+
+        if (nextBirthDay < today) {
+          nextBirthDay.setFullYear(today.getFullYear() + 1);
+        }
+
+        setInterval(function () {
+          let today = new Date();
+
+          let difference = nextBirthDay.getTime() - today.getTime();
+          let days = Math.floor(difference / (1000 * 60 * 60 * 24));
+          let hours = Math.floor(
+            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          let minutes = Math.floor(
+            (difference % (1000 * 60 * 60)) / (1000 * 60),
+          );
+          let seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+          if (difference <= 0) {
+            messageDisplay.innerText = `Happy Birthday`;
+          } else {
+            countdownDisplay.innerText = `
+     Days: ${days}  
+     Hours: ${hours}
+     Minutes: ${minutes} 
+      Seconds: ${seconds}`;
+          }
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>

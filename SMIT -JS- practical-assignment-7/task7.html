@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+
+  <body>
+    <h1><a href="index.html">Back to main page</a></h1>
+    <h2>Meeting Scheduler</h2>
+    <p>Meeting Date</p>
+    <input type="date" id="meetingDate" />
+    <p>Starting time</p>
+    <input type="time" id="startTime" />
+    <p>Duration---Minutes</p>
+    <input type="number" id="duration" />
+    <button onclick="scheduleMeeting()">schedule Meeting</button>
+    <h2 id="result"></h2>
+
+    <script>
+      function scheduleMeeting() {
+        let meetingDateInput = document.getElementById("meetingDate");
+        let durationInput = document.getElementById("duration");
+        let resultDisplay = document.getElementById("result");
+
+        let startTimeInput = document.getElementById("startTime");
+        let meetingDate = new Date(meetingDateInput.value);
+        let timeParts = startTimeInput.value.split(":");
+        let hours = +timeParts[0];
+        let mins = +timeParts[1];
+        meetingDate.setHours(hours);
+        meetingDate.setMinutes(mins);
+
+        let duration = Number(durationInput.value);
+        let endTime = meetingDate.getTime() + duration * 60 * 1000;
+        let meetingEnd = new Date(endTime);
+        let now = new Date();
+
+        if (now.getTime() < meetingDate.getTime()) {
+          resultDisplay.innerText = `Meeting is upcoming`;
+        } else if (now.getTime() < meetingEnd.getTime()) {
+          resultDisplay.innerText = `Meeting is ongoing`;
+        } else {
+          resultDisplay.innerText = `Meeting is Finished`;
+        }
+
+        console.log(meetingEnd);    
+
+      }
+    </script>
+  </body>
+</html>

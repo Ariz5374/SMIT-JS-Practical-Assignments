@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h1><a href="index.html">Back to main page</a></h1>
+<h2>Days Between Two Date</h2>
+<p>Start Date</p>
+  <input type="date" id="Start">
+  <p>End Date</p>
+  <input type="date" id="End">
+  <button id="btn" onclick="calculate()">Calculate</button>
+<h2 id="result"></h2>
+
+
+    <script>
+        function calculate(){
+let startInput = document.getElementById("Start");
+let endInput = document.getElementById("End");
+let resultDisplay = document.getElementById("result");
+// let btn = document.getElementById("btn")
+let startDate = new Date(startInput.value)
+let endDate = new Date(endInput.value)
+let difference = Math.abs(startDate.getTime() - endDate.getTime())
+let totalDays = Math.floor((difference/(1000*60*60*24)))
+let weeks = Math.floor(totalDays/7)
+let remainingDays = Math.floor(totalDays%7)
+
+
+resultDisplay.innerText = `Total: ${totalDays} Days (${weeks} weeks, ${remainingDays} Days)`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="task10.css">
+  </head>
+
+  <body>
+    <h1><a href="index.html">Back to main page</a></h1>
+
+    <h2>Subscription Expiry Tracker</h2>
+
+    <label>Subscription Name:</label>
+    <input type="text" id="subName" />
+
+    <label>Expiry Date:</label>
+    <input type="date" id="expiryDate" />
+
+    <button onclick="addSubscription()">Add Subscription</button>
+
+    <h2>My Subscriptions</h2>
+
+    <div id="result"></div>
+
+    <script>
+      let subscriptions =
+        JSON.parse(localStorage.getItem("subscriptions")) || [];
+
+      let subNameInput = document.getElementById("subName");
+      let expiryDateInput = document.getElementById("expiryDate");
+      let resultDisplay = document.getElementById("result");
+
+      function addSubscription() {
+        let name = subNameInput.value.trim();
+        let expiry = expiryDateInput.value;
+
+        if (name === "" || expiry === "") {
+          alert("Please enter a subscription name and expiry date");
+          return;
+        }
+
+        let subscription = {
+          name: name,
+          expiry: expiry,
+        };
+
+        subscriptions.push(subscription);
+
+        localStorage.setItem("subscriptions", JSON.stringify(subscriptions));
+
+        displaySubscriptions();
+
+        subNameInput.value = "";
+        expiryDateInput.value = "";
+      }
+
+      function deleteSubscription(index) {
+        subscriptions.splice(index, 1);
+
+        localStorage.setItem("subscriptions", JSON.stringify(subscriptions));
+
+        displaySubscriptions();
+      }
+
+      function displaySubscriptions() {
+        resultDisplay.innerText = "";
+
+        subscriptions.sort(function (a, b) {
+          return new Date(a.expiry) - new Date(b.expiry);
+        });
+
+        subscriptions.forEach(function (subscription, index) {
+          let item = document.createElement("p");
+
+          let expiryDate = new Date(subscription.expiry + "T00:00:00");
+
+          let today = new Date();
+          today.setHours(0, 0, 0, 0);
+
+          let difference = expiryDate.getTime() - today.getTime();
+
+          let remainingDays = Math.round(difference / (1000 * 60 * 60 * 24));
+
+          if (remainingDays < 0) {
+            item.innerText = subscription.name + " - Expired";
+          } else if (remainingDays <= 7) {
+            item.innerText =
+              subscription.name +
+              " - Warning! " +
+              remainingDays +
+              " Days Remaining";
+          } else {
+            item.innerText =
+              subscription.name + " - " + remainingDays + " Days Remaining";
+          }
+
+          let deleteButton = document.createElement("button");
+
+          deleteButton.innerText = "Delete";
+          deleteButton.onclick = function () {
+            deleteSubscription(index);
+          };
+
+          item.appendChild(deleteButton);
+          resultDisplay.appendChild(item);
+        });
+      }
+
+      displaySubscriptions();
+    </script>
+  </body>
+</html>

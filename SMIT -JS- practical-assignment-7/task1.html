@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+
+  <body>
+    <h1><a href="index.html">Back to main page</a></h1>
+
+    <h2 id="clock"></h2>
+    <button onclick="changeClock()">Change clock Format</button>
+
+    <script>
+      let is24Hours = false;
+      let clock = document.getElementById("clock");
+      function digiClock() {
+        let time = new Date();
+        let hours = time.getHours();
+        let mins = time.getMinutes();
+        let sec = time.getSeconds();
+
+        let ampm;
+        if (hours >= 12) {
+          ampm = "PM";
+        } else {
+          ampm = "AM";
+        }
+        if (is24Hours == true) {
+          hours = hours;
+        } else {
+          hours = hours % 12;
+        }
+
+        hours = String(hours).padStart(2, "0");
+        mins = String(mins).padStart(2, "0");
+        sec = String(sec).padStart(2, "0");
+
+        clock.innerText = `Current Time: ${hours}:${mins}:${sec} ${ampm} `;
+      }
+
+      function changeClock() {
+        let time = new Date();
+        let hours = time.getHours();
+        let mins = time.getMinutes();
+        let sec = time.getSeconds();
+
+        let ampm;
+        if (hours >= 12) {
+          ampm = "PM";
+        } else {
+          ampm = "AM";
+        }
+        is24Hours = !is24Hours;
+
+        hours = String(hours).padStart(2, "0");
+        mins = String(mins).padStart(2, "0");
+        sec = String(sec).padStart(2, "0");
+
+        clock.innerText = `${hours}:${mins}:${sec} ${ampm} `;
+      }
+
+      setInterval(digiClock, `1000`);
+    </script>
+  </body>
+</html>

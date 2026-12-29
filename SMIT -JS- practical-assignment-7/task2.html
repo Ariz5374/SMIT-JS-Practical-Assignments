@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+
+  <body>
+    <h1><a href="index.html">Back to main page</a></h1>
+    <h2>Age calculator</h2>
+    <br />
+    <p>Enter your DOB</p>
+    <input type="date" id="UserDob" />
+    <h2 id="result"></h2>
+    <button onclick="calculateAge()">Calculate Age</button>
+    <script>
+      function calculateAge() {
+        let userDob = document.getElementById("UserDob").value;
+        let result = document.getElementById("result");
+
+        if (userDob === "") {
+          result.innerText = " PLease Enter Your DOB";
+          return;
+        }
+
+        let userAge = new Date(userDob);
+        let currentDate = new Date();
+
+        if (userAge > currentDate) {
+          result.innerText = "Future Birthday is not allowed";
+          return;
+        }
+
+        let years = currentDate.getFullYear() - userAge.getFullYear();
+        let month = currentDate.getMonth() - userAge.getMonth();
+        let days = currentDate.getDate() - userAge.getDate();
+
+        if (days < 0) {
+          month--;
+
+          let previousMonth = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth(),
+            0,
+          );
+          days += previousMonth.getDate();
+        }
+        if (month < 0) {
+          years--;
+          month += 12;
+        }
+        result.innerText = `Your Age:   ${years} Years,${month} months,${days} days`;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="task9.css" />
+  </head>
+
+  <body>
+    <h1><a href="index.html">Back to main page</a></h1>
+    <h2>Monthly Calendar</h2>
+
+    <label>Select Month:</label>
+    <select id="month">
+      <option value="0">January</option>
+      <option value="1">February</option>
+      <option value="2">March</option>
+      <option value="3">April</option>
+      <option value="4">May</option>
+      <option value="5">June</option>
+      <option value="6">July</option>
+      <option value="7">August</option>
+      <option value="8">September</option>
+      <option value="9">October</option>
+      <option value="10">November</option>
+      <option value="11">December</option>
+    </select>
+
+    <label>Year:</label>
+    <input type="number" id="year" />
+
+    <button onclick="generateCalendar()">Generate Calendar</button>
+
+    <button onclick="previousMonth()">Previous Month</button>
+    <button onclick="nextMonth()">Next Month</button>
+
+    <h2 id="heading"></h2>
+
+    <div class="weekdays">
+      <div>Sun</div>
+      <div>Mon</div>
+      <div>Tue</div>
+      <div>Wed</div>
+      <div>Thu</div>
+      <div>Fri</div>
+      <div>Sat</div>
+    </div>
+
+    <div id="calendar"></div>
+
+    <script>
+      let headingDisplay = document.getElementById("heading");
+      let calendarDisplay = document.getElementById("calendar");
+
+      function generateCalendar() {
+        let monthSelect = document.getElementById("month");
+        let yearInput = document.getElementById("year");
+        let month = Number(monthSelect.value);
+        let year = Number(yearInput.value);
+        let firstDay = new Date(year, month, 1).getDay();
+        let totalDay = new Date(year, month + 1, 0).getDate();
+        calendarDisplay.innerText = "";
+        for (let i = 0; i < firstDay; i++) {
+          let dayCell = document.createElement("div");
+          calendarDisplay.appendChild(dayCell);
+        }
+        for (let date = 1; date <= totalDay; date++) {
+          let dayCell = document.createElement("div");
+          dayCell.innerText = date;
+          calendarDisplay.appendChild(dayCell);
+          let today = new Date();
+          if (
+            date === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+          ) {
+            dayCell.classList.add("today");
+          }
+        }
+
+        headingDisplay.innerText = monthSelect.options[month].text + " " + year;
+      }
+
+      function nextMonth() {
+        let monthSelect = document.getElementById("month");
+        let yearInput = document.getElementById("year");
+        let month = Number(monthSelect.value);
+        let year = Number(yearInput.value);
+        if (month === 11) {
+          month = 0;
+          year++;
+        } else {
+          month++;
+        }
+        monthSelect.value = month;
+        yearInput.value = year;
+
+        generateCalendar();
+      }
+
+      function previousMonth() {
+        let monthSelect = document.getElementById("month");
+        let yearInput = document.getElementById("year");
+        let month = Number(monthSelect.value);
+        let year = Number(yearInput.value);
+        if (month === 0) {
+          month = 11;
+          year--;
+        } else {
+          month--;
+        }
+        monthSelect.value = month;
+        yearInput.value = year;
+
+        generateCalendar();
+      }
+    </script>
+  </body>
+</html>

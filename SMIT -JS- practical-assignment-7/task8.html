@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+
+  <body>
+    <h1><a href="index.html">Back to main page</a></h1>
+
+    <h2>World Time Zone Converter</h2>
+
+    <h2>Karachi:</h2>
+    <p id="karachi"></p>
+    <br />
+    <h2>London</h2>
+    <p id="london"></p>
+    <br />
+    <h2>New York</h2>
+    <p id="newYork"></p>
+    <br />
+    <h2>Tokyo</h2>
+    <p id="tokyo"></p>
+    <script>
+      function showTime() {
+        let karachiDisplay = document.getElementById("karachi");
+        let londonDisplay = document.getElementById("london");
+        let newYorkDisplay = document.getElementById("newYork");
+        let tokyoDisplay = document.getElementById("tokyo");
+
+        let now = new Date();
+        let karachiTime = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Karachi",
+          dateStyle: "full",
+          timeStyle: "medium",
+        }).format(now);
+
+        karachiDisplay.innerText = karachiTime;
+
+        let londonTime = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Europe/London",
+          dateStyle: "full",
+          timeStyle: "medium",
+        }).format(now);
+
+        londonDisplay.innerText = londonTime;
+
+        let newYorkTime = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/New_York",
+          dateStyle: "full",
+          timeStyle: "medium",
+        }).format(now);
+
+        newYorkDisplay.innerText = newYorkTime;
+
+        let tokyoTime = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Tokyo",
+          dateStyle: "full",
+          timeStyle: "medium",
+        }).format(now);
+
+        tokyoDisplay.innerText = tokyoTime;
+      }
+      setInterval(showTime, 1000);
+    </script>
+  </body>
+</html>
