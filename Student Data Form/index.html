@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Data Form</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1><a href="../index.html">Back to main page</a></h1>
+    <h2>Student data Form</h2>
+    <form id="studentForm">
+      <input type="text" id="name" placeholder="Enter Student Name" />
+      <input type="email" id="email" placeholder="Enter Student email" />
+      <input
+        type="number"
+        id="number"
+        placeholder="Enter Student Phone Number"
+      />
+      <button onclick="addStudent()" type="button">Add Student</button>
+    </form>
+    <h2 id="error"></h2>
+    <br /><br />
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone Number</th>
+        </tr>
+      </thead>
+
+      <tbody id="studentTable"></tbody>
+    </table>
+
+    <script>
+      let nameInput = document.getElementById("name");
+      let emailInput = document.getElementById("email");
+      let numberInput = document.getElementById("number");
+      let studentTable = document.getElementById("studentTable");
+      let error = document.getElementById("error");
+
+      let studentData = [];
+
+      function addStudent() {
+        let students = {
+          Name: nameInput.value,
+          Email: emailInput.value,
+          Phone: numberInput.value,
+        };
+
+        if (
+          nameInput.value == "" ||
+          emailInput.value == "" ||
+          numberInput.value == ""
+        ) {
+          error.innerText = "Please Enter your details Properly";
+          return;
+        }
+
+        studentData.push(students);
+
+        console.log(studentData);
+        studentTable.innerHTML = "";
+        studentData.forEach(function (student) {
+          let row = document.createElement("tr");
+          let nameCell = document.createElement("td");
+          let emailCell = document.createElement("td");
+          let phoneCell = document.createElement("td");
+
+          nameCell.innerText = student.Name;
+          emailCell.innerText = student.Email;
+          phoneCell.innerText = student.Phone;
+
+          row.appendChild(nameCell);
+          row.appendChild(emailCell);
+          row.appendChild(phoneCell);
+
+          studentTable.appendChild(row);
+        });
+        nameInput.value = "";
+        emailInput.value = "";
+        numberInput.value = "";
+      }
+    </script>
+  </body>
+</html>
